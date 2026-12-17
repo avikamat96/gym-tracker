@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.gymtracker.personal">
+    <!-- No INTERNET permission on purpose: workouts and the plan stay on the phone. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Read only. Steps come from Samsung Health, food from any app that shares it. -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_NUTRITION" />
+    <queries>
+        <package android:name="com.sec.android.app.shealth" />
+        <package android:name="com.healthifyme.basic" />
+    </queries>
+    <application
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
+        android:hasFragileUserData="true"
+        android:icon="@mipmap/icon"
+        android:label="Gym tracker"
+        android:theme="@style/App">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".PrivacyActivity"
+            android:exported="false"
+            android:label="Privacy" />
+        <activity-alias
+            android:name=".HealthPrivacy"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".PrivacyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="app.gymtracker.personal.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

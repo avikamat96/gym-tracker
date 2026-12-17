@@ -1,0 +1,18 @@
+# Personal: never publish these.
+/PROPOSAL.md
+/design-mockup.html
+/app/public/plan/
+/app/dist/
+/android/signing/
+*.apk
+*.p12
+password.txt
+gym-backup-*.json
+gym-20*.txt
+
+node_modules/
+/android/.sdk/
+/android/build/
+*.log
+.env*
+.DS_Store
